@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطحن بُنّ النيل</title>
+<meta name="claude:search" content="موقع ثلاثي الأبعاد لمطحن ومتجر بن مصري يصدّر للخارج. يتصفح الزائر المنتجات ويجهّز طلبًا عبر واتساب. حبوب بن متحركة على خلفية بلون القهوة.">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9efe6;--ink:#2a170e;--soft:#dbe5d6;--accent:#8a3b12;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c100a;--ink:#f3e6d3;--soft:#2d1b11;--accent:#e3a55c}}
+:root[data-theme="dark"]{--bg:#1c100a;--ink:#f3e6d3;--soft:#2d1b11;--accent:#e3a55c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:18px/1.8 Tajawal,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,nav{position:relative;z-index:1;max-width:1000px;margin:auto;padding:0 20px}
+nav{display:flex;gap:18px;padding-top:14px;flex-wrap:wrap}
+a{color:inherit}nav a{text-decoration:none;font-weight:700}
+h1,h2{font-family:'El Messiri',serif;line-height:1.3}
+h1{font-size:clamp(42px,10vw,88px)}h2{font-size:34px;margin-bottom:20px}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:50px;text-shadow:0 0 16px var(--bg)}
+section{padding:60px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.item{background:var(--soft);padding:22px;border-radius:120px 120px 8px 8px;text-align:center;transition:transform .2s}
+.item:hover{transform:perspective(600px) rotateX(6deg) translateY(-6px)}
+.item b{display:block;font-size:22px;margin-top:20px}
+button,.btn{background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:10px 22px;font:700 17px Tajawal,sans-serif;cursor:pointer;text-decoration:none;display:inline-block;text-shadow:none}
+ol{padding-right:24px}li{margin-bottom:12px}
+#cart{padding-right:20px;margin-bottom:18px}#cart button{padding:2px 12px}
+form{display:grid;gap:12px;max-width:460px;background:var(--soft);padding:22px;border-radius:8px}
+input,select{width:100%;padding:11px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:6px}
+footer{padding:30px 0}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav><a href="#shop">المتجر</a><a href="#roast">من الحبة للفنجان</a><a href="#export">التصدير</a><a href="#order">اطلب الآن</a></nav>
+<main>
+<header>
+<h1>مطحن بُنّ النيل</h1>
+<p>بن محمّص ومطحون في مصر، ونشحنه إلى بلدك أينما كنت.</p>
+<p><a class="btn" href="#order">اطلب البن</a></p>
+</header>
+<section id="shop"><h2>اختر البن</h2>
+<form id="add" class="box">
+<label>الصنف<select id="kind"><option>برازيلي</option><option>كولومبي</option><option>حبشي (إثيوبي)</option><option>يمني</option><option>هندي</option><option>إندونيسي</option><option>خلطة المطحن</option></select></label>
+<label>النوع<select id="type"><option>بن تركي</option><option>إسبريسو</option><option>قهوة فرنساوي</option><option>قهوة عربي</option><option>قهوة فلتر</option><option>بن أخضر (غير محمص)</option></select></label>
+<label>التحميص<select id="roast_l"><option>فاتح</option><option selected>وسط</option><option>غامق</option></select></label>
+<label>الإضافة<select id="mix"><option>سادة</option><option>محوّج</option><option>بالحبهان</option><option>محوّج بالمستكة</option></select></label>
+<label>الطحن<select id="grind"><option>مطحون</option><option>حبوب كاملة</option></select></label>
+<label>وزن العبوة<select id="w"><option value="125">125 جم</option><option value="250" selected>250 جم</option><option value="500">500 جم</option><option value="1000">1 كجم</option><option value="5000">5 كجم</option></select></label>
+<label>عدد العبوات<input id="q" type="number" min="1" step="1" value="1" required></label>
+<button>أضف إلى الطلب</button>
+</form></section>
+<section id="roast"><h2>من الحبة للفنجان</h2>
+<ol><li>ننتقي الحبوب ونفرزها.</li><li>نحمّصها على دفعات بالدرجة التي تختارها.</li><li>نطحنها حسب طريقة تحضيرك.</li><li>نعبئها في أكياس محكمة ونشحنها.</li></ol></section>
+<section id="export"><h2>التصدير لكل دول العالم</h2>
+<p>أرسل لنا اسم بلدك والكمية، ونرد عليك بالسعر وتكلفة الشحن ومدته والمستندات المطلوبة. يخضع الشحن لقوانين الاستيراد في بلد الوصول.</p></section>
+<section id="order"><h2>طلبك وبياناتك</h2>
+<ul id="cart" aria-live="polite"></ul>
+<form id="f" class="box">
+<label>الاسم بالكامل<input id="n" required></label>
+<label>رقم الهاتف مع كود الدولة<input id="tel" type="tel" dir="ltr" required></label>
+<label>البلد<input id="co" required></label>
+<label>المدينة<input id="city" required></label>
+<label>العنوان بالتفصيل<input id="adr" required></label>
+<label>ملاحظات<input id="note"></label>
+<button>أرسل الطلب على واتساب</button>
+<p id="msg" role="status"></p>
+</form></section>
+<footer>مطحن بُنّ النيل، مصر</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const PHONE='201039286990';
+const $=id=>document.getElementById(id),cart=[];
+function show(){$('cart').innerHTML='';
+if(!cart.length)$('cart').textContent='لم تضف أي صنف بعد.';
+cart.forEach((t,i)=>{const li=document.createElement('li'),b=document.createElement('button');li.textContent=t+' ';b.type='button';b.textContent='حذف';b.onclick=()=>{cart.splice(i,1);show()};li.append(b);$('cart').append(li)})}
+show();
+$('add').onsubmit=e=>{e.preventDefault();
+const green=$('type').value.startsWith('بن أخضر');
+cart.push([$('kind').value,$('type').value,...(green?['حبوب كاملة']:['تحميص '+$('roast_l').value,$('mix').value,$('grind').value]),$('w').selectedOptions[0].text+' × '+$('q').value].join('، '));
+$('msg').textContent='';show();$('order').scrollIntoView()};
+$('f').onsubmit=e=>{e.preventDefault();
+if(!cart.length){$('msg').textContent='أضف صنفًا واحدًا على الأقل قبل الإرسال.';return}
+const t=['طلب جديد',...cart.map((c,i)=>(i+1)+') '+c),'','الاسم: '+$('n').value,'الهاتف: '+$('tel').value,'البلد: '+$('co').value,'المدينة: '+$('city').value,'العنوان: '+$('adr').value,'ملاحظات: '+$('note').value].join('\n');
+window.open('https://wa.me/'+PHONE+'?text='+encodeURIComponent(t),'_blank')};
+if(window.THREE)try{
+const R=new THREE.WebGLRenderer({canvas:$('c'),alpha:true,antialias:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);
+C.position.z=14;R.setPixelRatio(Math.min(devicePixelRatio,2));
+S.add(new THREE.AmbientLight(0xffffff,.6));const L=new THREE.DirectionalLight(0xffe0b0,1);L.position.set(4,6,8);S.add(L);
+const g=new THREE.SphereGeometry(1,32,24),P=g.attributes.position;
+for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i);
+const groove=z>0?Math.exp(-Math.pow((x-.15*Math.sin(y*3))/.12,2))*.3:0;
+P.setXYZ(i,x*.75,y,z*.5-groove)}
+g.computeVertexNormals();
+const m=new THREE.MeshStandardMaterial({color:0x6b3a1e,roughness:.45});
+const beans=[];for(let i=0;i<45;i++){const b=new THREE.Mesh(g,m);
+b.position.set((Math.random()-.5)*18,(Math.random()-.5)*16,(Math.random()-.5)*8-2);
+b.scale.setScalar(.2+Math.random()*.35);b.rotation.set(Math.random()*6,Math.random()*6,Math.random()*6);S.add(b);beans.push(b)}
+const hero=new THREE.Mesh(g,m);hero.scale.setScalar(2);S.add(hero);
+const size=()=>{R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()};size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function draw(t=0){const s=scrollY/innerHeight,k=still?0:t/1000;
+hero.position.set(0,1.2+s*7,0);hero.rotation.set(.2,k*.6+s*3,-.4);
+beans.forEach((b,i)=>{if(!still){b.rotation.x+=.004;b.rotation.y+=.006;b.position.y-=.008+(i%5)*.002;if(b.position.y<-9)b.position.y=9}});
+C.position.y=-s*.4;$('c').style.opacity=s>.8?.3:1;R.render(S,C);requestAnimationFrame(draw)})();
+}catch(e){}
+</script>
+</body>
+</html>
